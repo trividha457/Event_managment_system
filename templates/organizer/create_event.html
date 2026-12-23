@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/event_v.css' %}">
+{% endblock %}
+
+
+
+<div class="container">
+    <h2>Create New Event</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Create Event</button>
+    </form>
+</div>
+
+{% endblock %}

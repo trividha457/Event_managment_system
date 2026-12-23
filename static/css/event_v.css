@@ -1,0 +1,64 @@
+
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.container h2 {
+    text-align: center;
+    color: #1e3a5f;
+    margin-bottom: 25px;
+}
+
+.container form p {
+    margin-bottom: 18px;
+}
+
+.container form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #333;
+}
+
+.container form input,
+.container form select,
+.container form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.container form textarea {
+    min-height: 100px;
+}
+
+.container form input:focus,
+.container form select:focus,
+.container form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.container form button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.container form button:hover {
+    background: #1e40af;
+}

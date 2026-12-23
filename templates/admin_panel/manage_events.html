@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage_events.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-events">
+    <header class="admin-events__header">
+        <div>
+            <p class="admin-events__eyebrow">ADMINISTRATION</p>
+            <h1>Manage events</h1>
+            <p class="admin-events__intro">Review submissions and keep event listings up to date.</p>
+        </div>
+        <span class="admin-events__total">{{ total_events }} event{{ total_events|pluralize }}</span>
+    </header>
+
+    <section class="admin-events__stats" aria-label="Event status summary">
+        <article class="admin-events__stat admin-events__stat--all">
+            <span class="admin-events__stat-label">All events</span>
+            <strong>{{ total_events }}</strong>
+        </article>
+        <article class="admin-events__stat admin-events__stat--pending">
+            <span class="admin-events__stat-label">Pending review</span>
+            <strong>{{ pending_events }}</strong>
+        </article>
+        <article class="admin-events__stat admin-events__stat--approved">
+            <span class="admin-events__stat-label">Approved</span>
+            <strong>{{ approved_events }}</strong>
+        </article>
+        <article class="admin-events__stat admin-events__stat--rejected">
+            <span class="admin-events__stat-label">Rejected</span>
+            <strong>{{ rejected_events }}</strong>
+        </article>
+    </section>
+
+    <section class="admin-events__panel" aria-labelledby="event-list-heading">
+        <div class="admin-events__panel-heading">
+            <div>
+                <h2 id="event-list-heading">Event submissions</h2>
+                <p>Approve an event to publish it, or reject it if it needs changes.</p>
+            </div>
+        </div>
+
+        {% if events %}
+        <div class="admin-events__table-wrap">
+            <table class="admin-events__table">
+                <thead>
+                    <tr>
+                        <th scope="col">Event</th>
+                        <th scope="col">Organizer</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td class="admin-events__event-name">{{ event.name }}</td>
+                        <td>{{ event.organizer.username }}</td>
+                        <td>{{ event.date|date:"M j, Y" }}<span class="admin-events__time">{{ event.date|date:"P" }}</span></td>
+                        <td>{{ event.location }}</td>
+                        <td>₹{{ event.price }}</td>
+                        <td><span class="admin-events__status admin-events__status--{{ event.status }}">{{ event.get_status_display }}</span></td>
+                        <td>
+                            <div class="admin-events__actions">
+                                <form method="post" action="{% url 'update_event_status' event.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="status" value="approved">
+                                    <button class="admin-events__action admin-events__action--approve" type="submit" {% if event.status == 'approved' %}disabled{% endif %}>Approve</button>
+                                </form>
+                                <form method="post" action="{% url 'update_event_status' event.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="status" value="rejected">
+                                    <button class="admin-events__action admin-events__action--reject" type="submit" {% if event.status == 'rejected' %}disabled{% endif %}>Reject</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="admin-events__empty">
+            <span class="admin-events__empty-icon" aria-hidden="true">◎</span>
+            <h3>No events to review</h3>
+            <p>New event submissions will appear here.</p>
+        </div>
+        {% endif %}
+    </section>
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bookings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="booking-container">
+    <h2>Book Your Tickets</h2>
+
+    <h3>{{ event.name }}</h3>
+
+    <p><strong>Date:</strong> {{ event.date }}</p>
+    <p><strong>Location:</strong> {{ event.location }}</p>
+    <p><strong>Ticket Price:</strong> ₹{{ event.price }}</p>
+    <p><strong>Available Seats:</strong> {{ event.available_seats }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Number of Tickets:</label>
+        <input type="number"
+               name="number_of_tickets"
+               min="1"
+               max="{{ event.available_seats }}"
+               required>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+</div>
+
+{% endblock %}

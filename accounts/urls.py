@@ -1,11 +1,11 @@
-from django import urls
-from django.urls import path,include
+
+from django.urls import path
 from . import views
 
 
 urlpatterns=[
-    path('signup/',views.signup_view(),name='signupurl'),
-    path('signin/',views.signin_view(),name='signinurl'),
-    path('logout/',views.logout_view(),name='logouturl'),
+    path('signup/',views.signup_view,name='signupurl'),
+    path('login/',views.login_view,name='loginurl'),
+    path('logout/',views.logout_view,name='logouturl'),
 
 ]

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/event_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="public-events">
+    <header class="public-events__header">
+        <p class="public-events__eyebrow">FIND YOUR NEXT EXPERIENCE</p>
+        <h1>Upcoming events</h1>
+        <p>Discover events approved by our team.</p>
+    </header>
+
+    {% if events %}
+    <section class="public-events__grid" aria-label="Upcoming events">
+        {% for event in events %}
+        <article class="public-events__card">
+            {% if event.poster %}
+            <img class="public-events__poster" src="{{ event.poster.url }}" alt="{{ event.name }}">
+            {% else %}
+            <div class="public-events__poster-placeholder" aria-hidden="true">EVENT</div>
+            {% endif %}
+            <div class="public-events__details">
+                <span class="public-events__category">{{ event.category.name }}</span>
+                <h2>{{ event.name }}</h2>
+                <p class="public-events__description">{{ event.description }}</p>
+                <dl class="public-events__facts">
+                    <div>
+                        <dt>Date</dt>
+                        <dd>{{ event.date|date:"M j, Y · P" }}</dd>
+                    </div>
+                    <div>
+                        <dt>Location</dt>
+                        <dd>{{ event.location }}</dd>
+                    </div>
+                    <div>
+                        <dt>Ticket price</dt>
+                        <dd>₹{{ event.price }}</dd>
+                    </div>
+                    <div>
+                        <dt>Seats available</dt>
+                        <dd>{{ event.available_seats }}</dd>
+                       {% if user.is_authenticated and user.role == 'customer' %}
+                            <a href="{% url 'create_booking' event.id %}" class="book-btn">
+                                 Book Now
+                            </a>
+                        {% elif not user.is_authenticated %}
+                            <a href="{% url 'loginurl' %}" class="book-btn">
+                            Login to Book
+                            </a>
+                        {% endif %}
+                    </div>
+                </dl>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <div class="public-events__empty">
+        <h2>No approved events yet</h2>
+        <p>Check back soon—new events will appear here after they are approved.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

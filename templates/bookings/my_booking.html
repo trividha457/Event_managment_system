@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bookings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="booking-container">
+    <h2>My Bookings</h2>
+
+    {% if bookings %}
+    <table class="booking-table">
+        <tr>
+            <th>Event</th>
+            <th>Tickets</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Booking Date</th>
+        </tr>
+
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.event.name }}</td>
+            <td>{{ booking.number_of_tickets }}</td>
+            <td>₹{{ booking.total_amount }}</td>
+            <td>{{ booking.status }}</td>
+            <td>{{ booking.booking_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+    <p class="booking-empty">You have no bookings yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

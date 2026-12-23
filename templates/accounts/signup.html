@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign Up | Event Management System{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/sign_v.css' %}">
+
+
+<div class="form-container">
+
+    <h2>Create Account</h2>
+    <p>Register to get started</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">Sign Up</button>
+    </form>
+
+    <p class="form-link">
+        Already have an account?
+        <a href="{% url 'loginurl' %}">Log In</a>
+    </p>
+
+</div>
+
+{% endblock %}
