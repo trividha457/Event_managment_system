@@ -54,6 +54,6 @@ def my_bookings(request):
         customer=request.user
     ).order_by('-booking_date')
 
-    return render(request, 'bookings/my_bookings.html', {
+    return render(request, 'bookings/my_booking.html', {
         'bookings': bookings
     })
