@@ -18,7 +18,7 @@
         {% for event in events %}
         <article class="public-events__card">
             {% if event.poster %}
-            <img class="public-events__poster" src="{{ event.poster.url }}" alt="{{ event.name }}">
+            <img class="public-events__poster" src="{% static 'images/music.png' %}" alt="{{ event.name }}">
             {% else %}
             <div class="public-events__poster-placeholder" aria-hidden="true">EVENT</div>
             {% endif %}
